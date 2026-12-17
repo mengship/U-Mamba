@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脑肿瘤MRI分割 10页汇报PPT 5.6-sol版</title>
+<style>
+  :root {
+    --paper: #f7f8fa;
+    --white: #ffffff;
+    --ink: #18212b;
+    --muted: #65717e;
+    --line: #dfe4e8;
+    --teal: #0f766e;
+    --teal-soft: #e6f3f1;
+    --blue: #2f6fed;
+    --blue-soft: #eaf0ff;
+    --coral: #dc5a5a;
+    --coral-soft: #fbecec;
+    --gold: #c58a24;
+    --gold-soft: #f8efd9;
+    --navy: #203047;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; background: #d8dde2; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; color: var(--ink); }
+  .slide {
+    display: none;
+    position: relative;
+    width: 1600px;
+    height: 900px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .slide.active { display: block; }
+  .topline { position: absolute; inset: 0 0 auto 0; height: 12px; background: var(--teal); }
+  .header { position: absolute; left: 84px; right: 84px; top: 54px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .header h2 { margin: 0; max-width: 1240px; font-size: 43px; line-height: 1.16; font-weight: 750; letter-spacing: 0; }
+  .header .kicker { flex: 0 0 auto; margin-left: 24px; color: var(--teal); font-size: 17px; font-weight: 700; white-space: nowrap; }
+  .slide[data-slide="8"] .header h2,
+  .slide[data-slide="10"] .header h2 { font-size: 40px; }
+  .page { position: absolute; right: 48px; bottom: 31px; font-size: 15px; color: #8a949e; }
+  .source { position: absolute; left: 84px; bottom: 27px; color: #89939d; font-size: 14px; }
+  .content { position: absolute; left: 84px; right: 84px; top: 135px; bottom: 68px; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
+  .rule { height: 2px; background: var(--teal); }
+  .muted { color: var(--muted); }
+  .teal { color: var(--teal); }
+  .coral { color: var(--coral); }
+  .blue { color: var(--blue); }
+  .gold { color: var(--gold); }
+  .pill { display: inline-flex; align-items: center; height: 32px; padding: 0 13px; border-radius: 16px; font-size: 15px; font-weight: 650; }
+  .pill.teal-bg { background: var(--teal-soft); color: var(--teal); }
+  .pill.blue-bg { background: var(--blue-soft); color: var(--blue); }
+  .pill.coral-bg { background: var(--coral-soft); color: var(--coral); }
+  .pill.gold-bg { background: var(--gold-soft); color: #8a641d; }
+  .big-num { font-family: Avenir, Arial, sans-serif; font-weight: 750; letter-spacing: 0; }
+  .caption { font-size: 15px; color: var(--muted); line-height: 1.55; }
+  table { border-collapse: collapse; width: 100%; }
+  th { color: #4a5663; font-weight: 700; background: #eef1f4; }
+  th, td { padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: center; }
+  td:first-child, th:first-child { text-align: left; }
+
+  /* Slide 1 */
+  .s1 { background: var(--white); }
+  .s1 .brand { position: absolute; top: 48px; left: 84px; color: var(--teal); font-size: 18px; font-weight: 750; }
+  .s1 .title { position: absolute; left: 84px; top: 145px; width: 1070px; font-size: 64px; line-height: 1.24; font-weight: 780; letter-spacing: 0; }
+  .s1 .title em { color: var(--teal); font-style: normal; }
+  .s1 .subtitle { position: absolute; left: 88px; top: 328px; font-size: 25px; color: var(--muted); }
+  .s1 .metric-row { position: absolute; left: 84px; top: 420px; display: flex; gap: 18px; }
+  .s1 .metric { width: 240px; height: 122px; padding: 19px 20px; border-top: 4px solid var(--teal); }
+  .s1 .metric:nth-child(2) { border-top-color: var(--blue); }
+  .s1 .metric:nth-child(3) { border-top-color: var(--coral); }
+  .s1 .metric:nth-child(4) { border-top-color: var(--gold); }
+  .s1 .metric .value { font-size: 34px; line-height: 1.1; }
+  .s1 .metric .label { margin-top: 9px; font-size: 15px; color: var(--muted); }
+  .s1 .image-band { position: absolute; left: 0; right: 0; bottom: 0; height: 245px; overflow: hidden; background: #12181f; }
+  .s1 .image-band img { width: 100%; height: 100%; object-fit: cover; object-position: center 41%; opacity: .77; filter: saturate(.8) contrast(1.08); }
+  .s1 .image-band::after { content: ""; position: absolute; inset: 0; background: rgba(24,33,43,.24); }
+  .s1 .tagline { position: absolute; right: 84px; bottom: 62px; z-index: 2; color: white; text-align: right; font-size: 20px; font-weight: 650; }
+
+  /* Slide 2 */
+  .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 10px; }
+  .problem { height: 310px; padding: 28px 30px; position: relative; }
+  .problem .index { font: 750 44px/1 Avenir, Arial; color: #c6cdd4; }
+  .problem h3 { font-size: 27px; margin: 18px 0 14px; }
+  .problem p { font-size: 19px; line-height: 1.65; color: var(--muted); margin: 0; }
+  .problem .accent { position: absolute; left: 0; top: 0; width: 8px; height: 100%; border-radius: 8px 0 0 8px; background: var(--teal); }
+  .problem:nth-child(2) .accent { background: var(--coral); }
+  .problem:nth-child(3) .accent { background: var(--gold); }
+  .goal-band { margin-top: 34px; height: 190px; display: grid; grid-template-columns: 270px 1fr 240px; align-items: center; padding: 0 34px; background: var(--navy); color: white; border-radius: 8px; }
+  .goal-band .goal-title { font-size: 21px; color: #c8d3df; }
+  .goal-band .goal-text { font-size: 30px; line-height: 1.45; font-weight: 680; }
+  .goal-band .arrow { font-size: 54px; color: #6cc5bb; text-align: center; }
+
+  /* Slide 3 */
+  .arch-wrap { display: grid; grid-template-columns: 2.05fr .85fr; gap: 28px; height: 590px; }
+  .arch-figure { padding: 24px; display: flex; flex-direction: column; justify-content: center; }
+  .arch-figure img { width: 100%; height: 470px; object-fit: contain; }
+  .arch-side { display: flex; flex-direction: column; gap: 16px; }
+  .contrib { flex: 1; padding: 21px 22px 18px; position: relative; }
+  .contrib .num { font: 750 28px/1 Avenir, Arial; color: var(--teal); }
+  .contrib h3 { font-size: 21px; margin: 10px 0 7px; }
+  .contrib p { font-size: 16px; line-height: 1.55; color: var(--muted); margin: 0; }
+
+  /* Slide 4 */
+  .etsm-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 28px; height: 578px; }
+  .etsm-figure { padding: 30px; display: flex; flex-direction: column; justify-content: center; }
+  .etsm-figure img { width: 100%; height: 410px; object-fit: contain; }
+  .etsm-side { display: flex; flex-direction: column; gap: 18px; }
+  .formula { height: 155px; padding: 23px 25px; background: var(--navy); color: white; }
+  .formula .old { color: #ffaaa6; font-size: 20px; }
+  .formula .new { margin-top: 14px; color: #75d2c7; font-size: 26px; font-weight: 720; }
+  .formula .note { margin-top: 11px; color: #c2ccd6; font-size: 14px; }
+  .mechanism { flex: 1; padding: 20px 24px; }
+  .mechanism h3 { margin: 0 0 12px; font-size: 21px; }
+  .mechanism ul { margin: 0; padding-left: 22px; }
+  .mechanism li { margin: 9px 0; font-size: 17px; line-height: 1.46; color: #4f5b67; }
+  .tri-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 13px; }
+  .tri { text-align: center; padding: 10px 5px; font-size: 14px; font-weight: 700; border-radius: 6px; }
+  .tri:nth-child(1) { background: var(--teal-soft); color: var(--teal); }
+  .tri:nth-child(2) { background: var(--blue-soft); color: var(--blue); }
+  .tri:nth-child(3) { background: var(--coral-soft); color: var(--coral); }
+
+  /* Slide 5 */
+  .stage-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 22px; }
+  .stage { height: 84px; padding: 14px 18px; background: var(--white); border: 1px solid var(--line); border-top: 5px solid #aeb7c0; border-radius: 7px; }
+  .stage.active-stage { border-top-color: var(--teal); background: #f3fbfa; }
+  .stage .sname { font-weight: 750; font-size: 18px; }
+  .stage .stype { margin-top: 6px; font-size: 14px; color: var(--muted); }
+  .decoder-grid { display: grid; grid-template-columns: 1.17fr .83fr; gap: 28px; height: 465px; }
+  .skip-figure { padding: 24px; display: flex; flex-direction: column; justify-content: center; }
+  .skip-figure img { width: 100%; height: 305px; object-fit: contain; }
+  .skip-figure .figcap { margin-top: 12px; color: var(--muted); font-size: 15px; text-align: center; }
+  .design-logic { padding: 26px 28px; }
+  .logic-block { display: grid; grid-template-columns: 46px 1fr; gap: 12px; margin-bottom: 21px; }
+  .logic-icon { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: white; font-weight: 750; background: var(--teal); }
+  .logic-block:nth-child(2) .logic-icon { background: var(--blue); }
+  .logic-block:nth-child(3) .logic-icon { background: var(--coral); }
+  .logic-block h3 { margin: 1px 0 6px; font-size: 20px; }
+  .logic-block p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.52; }
+
+  /* Slide 6 */
+  .exp-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 28px; height: 570px; }
+  .exp-left { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-card { padding: 22px 24px; }
+  .stat-card .val { font-size: 36px; color: var(--teal); }
+  .stat-card .lab { margin-top: 7px; font-size: 16px; color: var(--muted); }
+  .stat-card .detail { margin-top: 12px; font-size: 15px; line-height: 1.45; }
+  .exp-right { padding: 28px 30px; }
+  .exp-right h3 { margin: 0 0 16px; font-size: 22px; }
+  .config-table td { font-size: 16px; padding: 10px 8px; }
+  .config-table td:first-child { color: var(--muted); width: 43%; }
+  .protocol-note { margin-top: 16px; background: var(--gold-soft); color: #76571c; border-radius: 6px; padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+
+  /* Slide 7 */
+  .result-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 26px; height: 585px; }
+  .main-table { padding: 20px 24px; }
+  .main-table table { font-size: 16px; }
+  .main-table th, .main-table td { padding: 13px 11px; }
+  .main-table tr.ours { background: #eaf6f4; font-weight: 750; }
+  .main-table .best { color: var(--teal); font-weight: 800; }
+  .result-notes { margin-top: 20px; padding-top: 17px; border-top: 1px solid var(--line); }
+  .result-notes h3 { margin: 0 0 12px; font-size: 18px; }
+  .result-note { display: grid; grid-template-columns: 82px 1fr; gap: 12px; align-items: start; margin-top: 10px; }
+  .result-note .ntag { padding: 5px 7px; border-radius: 5px; background: var(--teal-soft); color: var(--teal); text-align: center; font-size: 13px; font-weight: 720; }
+  .result-note:nth-child(3) .ntag { background: var(--blue-soft); color: var(--blue); }
+  .result-note:nth-child(4) .ntag { background: var(--gold-soft); color: #86611d; }
+  .result-note p { margin: 1px 0 0; color: #56626e; font-size: 14px; line-height: 1.48; }
+  .result-side { display: flex; flex-direction: column; gap: 16px; }
+  .delta-card { flex: 1; padding: 22px 24px; }
+  .delta-card h3 { margin: 0; font-size: 18px; color: var(--muted); }
+  .delta-card .delta { margin-top: 9px; font-size: 39px; color: var(--teal); }
+  .delta-card .context { margin-top: 6px; font-size: 15px; color: #5b6672; }
+  .resource-card { height: 193px; padding: 20px 24px; background: var(--navy); color: white; }
+  .resource-card h3 { margin: 0 0 17px; font-size: 18px; color: #cbd6df; }
+  .resource-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+  .resource-row .rval { font-size: 28px; color: #75d2c7; font-weight: 750; }
+  .resource-row .rlab { margin-top: 5px; font-size: 13px; color: #bbc8d2; }
+
+  /* Slide 8 */
+  .fold-grid { display: grid; grid-template-columns: 1.55fr .75fr; gap: 26px; height: 580px; }
+  .charts { display: grid; grid-template-rows: 1fr 1fr; gap: 18px; }
+  .chart-card { padding: 18px 24px 15px; }
+  .chart-head { display: flex; justify-content: space-between; align-items: center; }
+  .chart-head h3 { margin: 0; font-size: 19px; }
+  .legend { font-size: 13px; color: var(--muted); }
+  .legend span { margin-left: 16px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+  .chart-card svg { width: 100%; height: 205px; margin-top: 3px; }
+  .evidence { display: flex; flex-direction: column; gap: 15px; }
+  .evidence .ecard { flex: 1; padding: 18px 20px; }
+  .evidence .elabel { font-size: 14px; color: var(--muted); }
+  .evidence .eval { margin-top: 8px; font-size: 30px; font-weight: 760; color: var(--teal); }
+  .evidence .etext { margin-top: 7px; font-size: 14px; line-height: 1.45; color: #5e6975; }
+  .evidence .warn { background: var(--coral-soft); border-color: #f3caca; }
+  .evidence .warn .eval { color: var(--coral); }
+  .focus-grid { display: grid; grid-template-columns: 1.48fr .72fr; gap: 26px; height: 580px; }
+  .focus-left { display: grid; grid-template-rows: 392px 172px; gap: 16px; }
+  .hd-focus { padding: 17px 24px 15px; }
+  .hd-focus .chart-head h3 { font-size: 21px; }
+  .hd-focus svg { width: 100%; height: 250px; margin-top: 2px; }
+  .fold-deltas { display: grid; grid-template-columns: 102px repeat(5, 1fr); gap: 7px; align-items: center; margin-top: 2px; }
+  .fold-deltas .dlabel { color: var(--muted); font-size: 12px; line-height: 1.35; }
+  .fold-deltas .delta-chip { padding: 6px 4px; border-radius: 5px; background: var(--teal-soft); color: var(--teal); text-align: center; font-size: 12px; font-weight: 720; }
+  .fold-deltas .delta-chip.bad { background: var(--coral-soft); color: var(--coral); }
+  .dice-context { display: grid; grid-template-columns: 205px 1fr; gap: 22px; align-items: center; padding: 19px 24px; }
+  .dice-context .dvalue { font-size: 35px; color: var(--teal); }
+  .dice-context .dlabel { margin-top: 5px; color: var(--muted); font-size: 14px; }
+  .dice-context h3 { margin: 0 0 7px; font-size: 19px; }
+  .dice-context p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.48; }
+  .focus-evidence { display: grid; grid-template-rows: 166px 116px 132px 130px; gap: 12px; }
+  .focus-card { padding: 18px 20px; }
+  .focus-card .flabel { font-size: 14px; color: var(--muted); }
+  .focus-card .fvalue { margin-top: 7px; font-size: 29px; color: var(--teal); font-weight: 760; }
+  .focus-card .ftext { margin-top: 5px; color: #5c6874; font-size: 13px; line-height: 1.42; }
+  .focus-card.primary { background: var(--navy); border-color: var(--navy); color: white; }
+  .focus-card.primary .flabel { color: #c8d4de; }
+  .focus-card.primary .fvalue { color: #75d2c7; font-size: 38px; }
+  .focus-card.primary .ftext { color: #c5d0da; }
+  .focus-card.caution { background: var(--gold-soft); border-color: #eedcac; }
+  .focus-card.caution .fvalue { color: #8a641d; font-size: 23px; }
+  .focus-card.warning { background: var(--coral-soft); border-color: #f3caca; }
+  .focus-card.warning .fvalue { color: var(--coral); font-size: 25px; }
+
+  /* Slide 9 */
+  .ablation-grid { display: grid; grid-template-columns: 1.45fr .75fr; gap: 26px; height: 575px; }
+  .ablation-table { padding: 20px 22px; }
+  .ablation-table table { font-size: 14px; }
+  .ablation-table th, .ablation-table td { padding: 12px 8px; }
+  .ablation-table tr.best-dice { background: var(--gold-soft); }
+  .ablation-table tr.best-hd { background: var(--teal-soft); }
+  .contrast-section { margin-top: 17px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .contrast-section h3 { margin: 0 0 10px; font-size: 17px; }
+  .contrast-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .contrast-item { min-height: 69px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fafbfc; }
+  .contrast-item .ctop { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .contrast-item .cname { font-size: 13px; font-weight: 720; }
+  .contrast-item .cpath { color: var(--muted); font-size: 11px; }
+  .contrast-item .cmetric { margin-top: 7px; font-size: 12px; color: #4e5a66; }
+  .contrast-item .good { color: var(--teal); font-weight: 740; }
+  .contrast-item .bad { color: var(--coral); font-weight: 740; }
+  .ablation-side { display: flex; flex-direction: column; gap: 17px; }
+  .takeaway { flex: 1; padding: 22px 24px; }
+  .takeaway .tnum { font: 750 25px/1 Avenir, Arial; color: var(--teal); }
+  .takeaway h3 { margin: 9px 0 7px; font-size: 20px; }
+  .takeaway p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .tradeoff { height: 134px; padding: 18px 22px; background: var(--navy); color: white; }
+  .tradeoff .line1 { font-size: 16px; color: #c5d0da; }
+  .tradeoff .line2 { margin-top: 12px; font-size: 22px; line-height: 1.35; color: #75d2c7; font-weight: 700; }
+
+  /* Slide 10 */
+  .closing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; height: 545px; }
+  .conclusions { display: flex; flex-direction: column; gap: 15px; }
+  .conclusion { flex: 1; display: grid; grid-template-columns: 54px 1fr; gap: 15px; align-items: center; padding: 16px 20px; }
+  .conclusion .cnum { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--teal); color: white; font: 750 19px/1 Avenir, Arial; }
+  .conclusion:nth-child(2) .cnum { background: var(--blue); }
+  .conclusion:nth-child(3) .cnum { background: var(--gold); }
+  .conclusion h3 { margin: 0 0 5px; font-size: 19px; }
+  .conclusion p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .failure { padding: 18px; display: flex; flex-direction: column; }
+  .failure h3 { margin: 0 0 12px; font-size: 19px; color: var(--coral); }
+  .failure img { width: 100%; height: 355px; object-fit: contain; background: #111820; }
+  .failure p { margin: 11px 4px 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .final-band { margin-top: 23px; height: 89px; display: grid; grid-template-columns: 160px 1fr; align-items: center; padding: 0 26px; background: var(--navy); color: white; border-radius: 8px; }
+  .final-band .lab { color: #7bd2c8; font-weight: 730; font-size: 18px; }
+  .final-band .txt { font-size: 20px; line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<section class="slide s1" data-slide="1">
+  <div class="topline"></div>
+  <div class="brand">BRA TS 2020 · 五折交叉验证</div>
+  <div class="title">基于高效<em>三视图状态空间建模</em>的<br>脑肿瘤 MRI 分割网络</div>
+  <div class="subtitle">从体建模开销出发，以边界质量与资源效率为主要优化目标</div>
+  <div class="metric-row">
+    <div class="metric card"><div class="value big-num">85.53%</div><div class="label">平均 Dice</div></div>
+    <div class="metric card"><div class="value big-num">4.077 mm</div><div class="label">平均 HD95</div></div>
+    <div class="metric card"><div class="value big-num">−13.22%</div><div class="label">参数量 / 对比 U-Mamba</div></div>
+    <div class="metric card"><div class="value big-num">−41.71%</div><div class="label">峰值显存 / 对比 U-Mamba</div></div>
+  </div>
+  <div class="image-band"><img src="paper_assets/brats_visualization_all_modalities5.png" alt="BraTS 可视化"></div>
+  <div class="tagline">问题定义 → 方法设计 → 五折证据 → 结论边界</div>
+  <div class="page" style="color:#d8e0e6; z-index:3;">01 / 10</div>
+</section>
+
+<section class="slide" data-slide="2">
+  <div class="topline"></div>
+  <div class="header"><h2>研究问题：精度、边界与开销需要同时兼顾</h2><div class="kicker">WHY</div></div>
+  <div class="content">
+    <div class="problem-grid">
+      <div class="problem card"><div class="accent"></div><div class="index">01</div><h3>跨切面上下文不足</h3><p>脑肿瘤形态通常跨越多个相邻切片，并在轴状、冠状和矢状方向呈现互补结构。单一方向建模或仅依赖局部卷积时，难以建立远距离切片之间的关联，容易造成肿瘤区域断裂、孔洞或结构不连续。</p></div>
+      <div class="problem card"><div class="accent"></div><div class="index">02</div><h3>模糊边界与小目标</h3><p>水肿、肿瘤核心和增强肿瘤区域之间的组织灰度过渡平滑，与周围组织缺乏明显边界跳变。尤其在小体积 ET 区域，少量体素的误分就可能显著改变 Dice，并放大 HD95 的边界距离误差。</p></div>
+      <div class="problem card"><div class="accent"></div><div class="index">03</div><h3>体建模资源开销过高</h3><p>直接对三维特征进行全体素状态空间扫描，序列长度随 D×H×W 增长，计算、参数和显存开销同步上升。为满足高分辨率输入的部署条件，需要在保持三维上下文的同时减少冗余扫描，避免深层模块在有限显存下成为瓶颈。</p></div>
+    </div>
+    <div class="goal-band">
+      <div class="goal-title">本文研究目标</div>
+      <div class="goal-text">用共享三视图建模替代高开销体扫描，在保持区域重叠精度的同时改善边界距离误差。</div>
+      <div class="arrow">→</div>
+    </div>
+  </div>
+  <div class="source">BraTS 分割区域：WT / TC / ET</div><div class="page">02 / 10</div>
+</section>
+
+<section class="slide" data-slide="3">
+  <div class="topline"></div>
+  <div class="header"><h2>总体框架：三类改动围绕同一条信息流展开</h2><div class="kicker">METHOD</div></div>
+  <div class="content">
+    <div class="arch-wrap">
+      <div class="arch-figure card"><img src="paper_assets/overall_architecture_v4.png" alt="总体架构"></div>
+      <div class="arch-side">
+        <div class="contrib card"><div class="num">01</div><h3>编码端 ETSM</h3><p>正交投影、共享 SS2D、重建前跨视图融合。</p></div>
+        <div class="contrib card"><div class="num">02</div><h3>阶段感知解码</h3><p>低分辨率恢复全局结构，高分辨率保留卷积细化。</p></div>
+        <div class="contrib card"><div class="num">03</div><h3>语义引导跳跃标定</h3><p>以高层语义残差式调节浅层边界细节与噪声。</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="source">解码端 ETSM 与跳跃标定仅部署在前两个低分辨率阶段</div><div class="page">03 / 10</div>
+</section>
+
+<section class="slide" data-slide="4">
+  <div class="topline"></div>
+  <div class="header"><h2>ETSM：把三维体建模转化为共享的正交二维扫描</h2><div class="kicker">CORE MODULE</div></div>
+  <div class="content">
+    <div class="etsm-grid">
+      <div class="etsm-figure card"><img src="paper_assets/etsm_block_v2.png" alt="ETSM 模块"><div class="caption">三路特征先共享 SS2D 建模，再经过门控交互并投影回三维空间。</div></div>
+      <div class="etsm-side">
+        <div class="formula card"><div class="old">直接体扫描：序列长度 DHW</div><div class="new">ETSM：HW + DW + DH</div><div class="note">复杂度估计不含投影、重建和门控；完整效率由实测资源指标验证。</div></div>
+        <div class="mechanism card">
+          <h3>关键设计</h3>
+          <ul>
+            <li>三个正交视图共享一组 SS2D 参数，减少分支冗余。</li>
+            <li>跨视图信息在三维重建前融合，补充方向互补性。</li>
+            <li>保持二维选择性扫描的线性序列建模优势。</li>
+          </ul>
+          <div class="tri-row"><div class="tri">Axial / HW</div><div class="tri">Coronal / DW</div><div class="tri">Sagittal / DH</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="source">ETSM：Efficient Tri-view State-space Modeling</div><div class="page">04 / 10</div>
+</section>
+
+<section class="slide" data-slide="5">
+  <div class="topline"></div>
+  <div class="header"><h2>解码策略：把全局建模放在收益更高的阶段</h2><div class="kicker">DECODER</div></div>
+  <div class="content">
+    <div class="stage-strip">
+      <div class="stage active-stage"><div class="sname">D0 · 低分辨率</div><div class="stype">ETSM + Skip 标定</div></div>
+      <div class="stage active-stage"><div class="sname">D1 · 低分辨率</div><div class="stype">ETSM + Skip 标定</div></div>
+      <div class="stage"><div class="sname">D2</div><div class="stype">卷积恢复</div></div>
+      <div class="stage"><div class="sname">D3</div><div class="stype">卷积恢复</div></div>
+      <div class="stage"><div class="sname">D4 · 高分辨率</div><div class="stype">边界细化</div></div>
+    </div>
+    <div class="decoder-grid">
+      <div class="skip-figure card"><img src="paper_assets/skip_fusion_gate.png" alt="语义引导跳跃标定"><div class="figcap">门控输出映射至 [−1, 1]，以可学习系数进行残差式双向调节。</div></div>
+      <div class="design-logic card">
+        <div class="logic-block"><div class="logic-icon">全</div><div><h3>低分辨率恢复全局结构</h3><p>较短序列上引入 ETSM，获得更高的上下文收益与资源比。</p></div></div>
+        <div class="logic-block"><div class="logic-icon">细</div><div><h3>高分辨率保留局部细化</h3><p>卷积承担边界恢复，避免所有阶段部署 ETSM 导致显存不足。</p></div></div>
+        <div class="logic-block"><div class="logic-icon">融</div><div><h3>高层语义校准浅层 Skip</h3><p>保留有效边缘，同时抑制背景噪声，不采用单向完全抑制。</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="source">当前阶段配置是 RTX 3090 / 128³ patch 条件下的资源折中</div><div class="page">05 / 10</div>
+</section>
+
+<section class="slide" data-slide="6">
+  <div class="topline"></div>
+  <div class="header"><h2>实验设计：统一划分、统一口径、五折验证</h2><div class="kicker">PROTOCOL</div></div>
+  <div class="content">
+    <div class="exp-grid">
+      <div class="exp-left">
+        <div class="stat-card card"><div class="val big-num">369</div><div class="lab">BraTS2020 训练病例</div><div class="detail">T1、T1ce、T2、FLAIR 四模态输入</div></div>
+        <div class="stat-card card"><div class="val big-num">5 folds</div><div class="lab">交叉验证</div><div class="detail">每例仅在对应验证折评价一次</div></div>
+        <div class="stat-card card"><div class="val big-num">128³</div><div class="lab">输入 patch size</div><div class="detail">batch size = 2，训练 150 epochs</div></div>
+        <div class="stat-card card"><div class="val big-num">4 metrics</div><div class="lab">评价维度</div><div class="detail">Dice、HD95、参数量、峰值显存</div></div>
+      </div>
+      <div class="exp-right card">
+        <h3>训练与评价设置</h3>
+        <table class="config-table">
+          <tr><td>优化器</td><td>SGD + Nesterov</td></tr>
+          <tr><td>初始学习率</td><td>0.01，Poly 衰减</td></tr>
+          <tr><td>损失函数</td><td>Dice + CE</td></tr>
+          <tr><td>评价区域</td><td>WT / TC / ET</td></tr>
+          <tr><td>HD95 单位</td><td>按体素间距计算，mm</td></tr>
+          <tr><td>空掩膜</td><td>NaN / Inf 单独计数</td></tr>
+        </table>
+        <div class="protocol-note">nnU-Net、U-Mamba 与本文方法使用相同五折划分、训练设置和评价流程；UNETR 保留适合 Transformer 的 AdamW。</div>
+      </div>
+    </div>
+  </div>
+  <div class="source">结果均来自当前 150 轮复现设置，不外推到其他训练预算</div><div class="page">06 / 10</div>
+</section>
+
+<section class="slide" data-slide="7">
+  <div class="topline"></div>
+  <div class="header"><h2>总体结果：重叠精度持平，边界与资源指标改善</h2><div class="kicker">RESULTS</div></div>
+  <div class="content">
+    <div class="result-grid">
+      <div class="main-table card">
+        <table>
+          <thead><tr><th>模型</th><th>Dice / % ↑</th><th>HD95 / mm ↓</th><th>参数量 / M ↓</th><th>显存 / GiB ↓</th></tr></thead>
+          <tbody>
+            <tr><td>nnU-Net</td><td>85.49</td><td class="best">4.04</td><td>31.20</td><td>2.04</td></tr>
+            <tr><td>UNETR</td><td>82.80</td><td>5.82</td><td>102.45</td><td class="best">1.41</td></tr>
+            <tr><td>SegMamba</td><td>84.28</td><td>4.78</td><td>67.42</td><td>3.26</td></tr>
+            <tr><td>U-Mamba</td><td>85.27</td><td>4.61</td><td>42.75</td><td>4.22</td></tr>
+            <tr class="ours"><td>本文方法</td><td class="best">85.53</td><td>4.08</td><td>37.10</td><td>2.46</td></tr>
+          </tbody>
+        </table>
+        <div class="result-notes">
+          <h3>结果解读</h3>
+          <div class="result-note"><div class="ntag">区域重叠</div><p>本文方法的 WT、TC、ET Dice 分别为 91.61%、87.47% 和 77.51%，较 U-Mamba 分别提高 0.33、0.16 和 0.29 个百分点。</p></div>
+          <div class="result-note"><div class="ntag">边界质量</div><p>WT、TC、ET 的 HD95 均低于 U-Mamba，说明平均边界改善并非由单一区域贡献。</p></div>
+          <div class="result-note"><div class="ntag">结论边界</div><p>本文方法与 nnU-Net 的总体结果接近，并未在所有指标上全面占优；主要优势集中在相对状态空间基线的边界质量和资源效率。</p></div>
+        </div>
+      </div>
+      <div class="result-side">
+        <div class="delta-card card"><h3>相较 U-Mamba · Dice</h3><div class="delta big-num">+0.26 pp</div><div class="context">85.27% → 85.53%，提升幅度有限</div></div>
+        <div class="delta-card card"><h3>相较 U-Mamba · HD95</h3><div class="delta big-num">−11.49%</div><div class="context">4.606 mm → 4.077 mm</div></div>
+        <div class="resource-card card"><h3>相较 U-Mamba · 资源开销</h3><div class="resource-row"><div><div class="rval">−13.22%</div><div class="rlab">参数量</div></div><div><div class="rval">−7.07%</div><div class="rlab">前向时间</div></div><div><div class="rval">−41.71%</div><div class="rlab">峰值显存</div></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="source">统一输入：1 × 4 × 128 × 128 × 128，FP32，无梯度</div><div class="page">07 / 10</div>
+</section>
+
+<section class="slide" data-slide="8">
+  <div class="topline"></div>
+  <div class="header"><h2>五折结果：HD95 改善更明显，但稳定性仍需关注</h2><div class="kicker">ROBUSTNESS</div></div>
+  <div class="content">
+    <div class="focus-grid">
+      <div class="focus-left">
+        <div class="hd-focus card">
+          <div class="chart-head"><h3>平均 HD95 / mm（↓ 越低越好）</h3><div class="legend"><span><i class="dot" style="background:#9aa5af"></i>U-Mamba</span><span><i class="dot" style="background:#dc5a5a"></i>本文</span></div></div>
+          <svg viewBox="0 0 900 250" aria-label="五折 HD95 折线图">
+            <g stroke="#e2e6ea" stroke-width="1"><line x1="58" y1="25" x2="870" y2="25"/><line x1="58" y1="99" x2="870" y2="99"/><line x1="58" y1="173" x2="870" y2="173"/></g>
+            <g fill="#7d8995" font-size="12"><text x="14" y="29">6.0</text><text x="14" y="103">4.7</text><text x="14" y="177">3.4</text><text x="82" y="218">f0</text><text x="272" y="218">f1</text><text x="462" y="218">f2</text><text x="652" y="218">f3</text><text x="842" y="218">f4</text></g>
+            <polyline points="88,111 278,50 468,120 658,83 848,127" fill="none" stroke="#9aa5af" stroke-width="4"/>
+            <polyline points="88,171 278,163 468,161 658,28 848,150" fill="none" stroke="#dc5a5a" stroke-width="5"/>
+            <g fill="#9aa5af"><circle cx="88" cy="111" r="5"/><circle cx="278" cy="50" r="5"/><circle cx="468" cy="120" r="5"/><circle cx="658" cy="83" r="5"/><circle cx="848" cy="127" r="5"/></g>
+            <g fill="#dc5a5a"><circle cx="88" cy="171" r="6"/><circle cx="278" cy="163" r="6"/><circle cx="468" cy="161" r="6"/><circle cx="658" cy="28" r="6"/><circle cx="848" cy="150" r="6"/></g>
+          </svg>
+          <div class="fold-deltas"><div class="dlabel">每折差值/mm<br>本文−U-Mamba</div><div class="delta-chip">f0 −0.932</div><div class="delta-chip">f1 −1.871</div><div class="delta-chip">f2 −0.611</div><div class="delta-chip bad">f3 +1.078</div><div class="delta-chip">f4 −0.308</div></div>
+        </div>
+        <div class="dice-context card">
+          <div><div class="dvalue big-num">+0.26 pp</div><div class="dlabel">Dice：85.27% → 85.53%</div></div>
+          <div><h3>Dice 作为“精度保持”的辅助证据</h3><p>病例级 Dice 分布呈小幅正向偏移，但均值差异未达显著（配对 t 检验 p = 0.2179）；因此不将 Dice 作为主要提升点。</p></div>
+        </div>
+      </div>
+      <div class="focus-evidence">
+        <div class="focus-card primary card"><div class="flabel">五折平均 HD95</div><div class="fvalue big-num">−11.49%</div><div class="ftext">4.606 → 4.077 mm，平均下降 0.529 mm。</div></div>
+        <div class="focus-card card"><div class="flabel">折次一致性</div><div class="fvalue big-num">4 / 5 folds</div><div class="ftext">f0、f1、f2、f4 的 HD95 均下降。</div></div>
+        <div class="focus-card caution card"><div class="flabel">统计结论边界</div><div class="fvalue">尚未达到显著</div><div class="ftext">病例级 HD95：t 检验 p = 0.1984；Wilcoxon p = 0.1077。</div></div>
+        <div class="focus-card warning card"><div class="flabel">主要波动来源</div><div class="fvalue big-num">f3 · 极小 ET</div><div class="ftext">5 例 0&lt;ET&lt;1000 病灶集中退化，放大折间波动。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="source">结论限定为：保持 Dice 的同时，HD95 呈更明确的下降趋势</div><div class="page">08 / 10</div>
+</section>
+
+<section class="slide" data-slide="9">
+  <div class="topline"></div>
+  <div class="header"><h2>消融结果：模块存在条件协同，而非简单累加增益</h2><div class="kicker">ABLATION</div></div>
+  <div class="content">
+    <div class="ablation-grid">
+      <div class="ablation-table card">
+        <table>
+          <thead><tr><th>配置</th><th>ETSM</th><th>Stage</th><th>Skip</th><th>Dice / %</th><th>HD95 / mm</th></tr></thead>
+          <tbody>
+            <tr><td>U-Mamba</td><td>×</td><td>×</td><td>×</td><td>85.27±2.13</td><td>4.606±0.556</td></tr>
+            <tr><td>+Skip</td><td>×</td><td>×</td><td>√</td><td>84.86±1.94</td><td>4.709±0.889</td></tr>
+            <tr><td>+ETSM</td><td>√</td><td>×</td><td>×</td><td>85.21±2.02</td><td>4.263±0.992</td></tr>
+            <tr class="best-dice"><td>+ETSM+Skip</td><td>√</td><td>×</td><td>√</td><td><b>85.72±1.76</b></td><td>4.217±0.425</td></tr>
+            <tr><td>+ETSM+Stage</td><td>√</td><td>√</td><td>×</td><td>85.23±2.20</td><td>4.603±1.198</td></tr>
+            <tr class="best-hd"><td>完整配置</td><td>√</td><td>√</td><td>√</td><td>85.53±2.46</td><td><b>4.077±1.055</b></td></tr>
+          </tbody>
+        </table>
+        <div class="contrast-section">
+          <h3>关键增量对照（后者 − 前者）</h3>
+          <div class="contrast-grid">
+            <div class="contrast-item"><div class="ctop"><span class="cname">独立加入 Skip</span><span class="cpath">U-Mamba → +Skip</span></div><div class="cmetric">Dice <span class="bad">−0.41 pp</span> · HD95 <span class="bad">+0.103 mm</span></div></div>
+            <div class="contrast-item"><div class="ctop"><span class="cname">ETSM 主效应</span><span class="cpath">U-Mamba → +ETSM</span></div><div class="cmetric">Dice <span class="bad">−0.06 pp</span> · HD95 <span class="good">−0.343 mm</span></div></div>
+            <div class="contrast-item"><div class="ctop"><span class="cname">ETSM 条件下加入 Skip</span><span class="cpath">+ETSM → +ETSM+Skip</span></div><div class="cmetric">Dice <span class="good">+0.51 pp</span> · HD95 <span class="good">−0.046 mm</span></div></div>
+            <div class="contrast-item"><div class="ctop"><span class="cname">最后加入 Stage</span><span class="cpath">+ETSM+Skip → 完整配置</span></div><div class="cmetric">Dice <span class="bad">−0.19 pp</span> · HD95 <span class="good">−0.140 mm</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ablation-side">
+        <div class="takeaway card"><div class="tnum">01</div><h3>Skip 依赖特征环境</h3><p>直接加入 U-Mamba 时退化；在 ETSM 条件下，Dice +0.51 pp、HD95 −0.046 mm。</p></div>
+        <div class="takeaway card"><div class="tnum">02</div><h3>Stage 更偏向边界改善</h3><p>在 ETSM+Skip 上加入 Stage 后，Dice −0.19 pp，但 HD95 再下降 0.140 mm。</p></div>
+        <div class="tradeoff card"><div class="line1">设计结论</div><div class="line2">最高 Dice 与最低 HD95 对应不同配置，说明存在明确的精度—边界权衡。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="source">消融结论限定于当前五折设置，尚未进行模块交互显著性检验</div><div class="page">09 / 10</div>
+</section>
+
+<section class="slide" data-slide="10">
+  <div class="topline"></div>
+  <div class="header"><h2>结论与展望：兼顾边界质量与资源效率</h2><div class="kicker">CONCLUSION</div></div>
+  <div class="content">
+    <div class="closing-grid">
+      <div class="conclusions">
+        <div class="conclusion card"><div class="cnum">01</div><div><h3>方法贡献</h3><p>共享三视图 SS2D 以较低开销建模多方向上下文，形成 ETSM 核心模块。</p></div></div>
+        <div class="conclusion card"><div class="cnum">02</div><div><h3>实验证据</h3><p>相较 U-Mamba，Dice 基本保持，HD95、参数量与峰值显存均下降。</p></div></div>
+        <div class="conclusion card"><div class="cnum">03</div><div><h3>现有局限</h3><p>极小 ET 病例仍可能出现漏分，且不同折间存在波动，后续需增强小目标与跨中心鲁棒性。</p></div></div>
+      </div>
+      <div class="failure card"><h3>当前局限：极小 ET 识别稳定性不足</h3><img src="paper_assets/brats_f3_failure_cases_zoom.png" alt="f3 失败案例"><p>小目标漏分或响应减弱与 f3 统计结果一致；后续重点是尺度感知投影、自适应视图权重与边界约束。</p></div>
+    </div>
+    <div class="final-band"><div class="lab">核心结论</div><div class="txt">ETSM 在保持区域重叠精度的同时，改善了三维状态空间基线的边界质量与资源效率，为轻量化多视图建模提供了可行路径。</div></div>
+  </div>
+  <div class="source">下一步：多中心验证、小病灶鲁棒性、部署效率</div><div class="page">10 / 10</div>
+</section>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const selected = Number(params.get('slide') || 1);
+  const slides = [...document.querySelectorAll('.slide')];
+  slides.forEach((slide, index) => slide.classList.toggle('active', index + 1 === selected));
+</script>
+</body>
+</html>

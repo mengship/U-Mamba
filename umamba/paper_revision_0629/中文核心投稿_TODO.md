@@ -4,7 +4,7 @@
 >
 > 主稿：`基于三视图状态空间建模的脑肿瘤MRI分割_修订稿.md`
 >
-> 更新日期：2026-07-12
+> 更新日期：2026-07-16
 
 ## 状态说明
 
@@ -24,17 +24,17 @@
 
 ### P0-1 核查HD95空掩膜统计
 
-- [x] 使用同一脚本统计nnU-Net、U-Mamba、SegMamba和本文方法的WT/TC/ET空掩膜情况。
+- [x] 使用同一口径统计nnU-Net、UNETR、U-Mamba、SegMamba和本文方法的WT/TC/ET空掩膜情况。
 - [x] 分别报告“双侧为空”“仅真实标注为空”“仅预测为空”和“有限HD95”的病例数。
 - [x] 确认一侧为空记为Inf、有限值均值排除Inf的规则继续作为主口径，同时独立报告非有限计数。
 - [x] 已在论文第2.3节明确“有限病例HD95”口径，并在表3（续）中列出空预测/单侧为空计数。
 - [x] 已核对表格汇总差值0.529167 mm与病例级差值0.573280 mm，两者差异由聚合顺序解释。
 
-完成标准：四个模型均有相同口径的计数结果；第2.3节、相关表注和回复说明同步更新。
+完成标准：5个模型均有相同口径的计数结果；第2.3节、相关表注和回复说明同步更新。
 
 执行工具：已新增`umamba/0607/audit_brats_empty_masks.py`，可一次汇总五折，输出病例级CSV和区域汇总JSON。
 
-完成证据：`umamba/0711/nnUNetTrainer_150epochs_empty_masks.{csv,json}`、`UMamba_empty_masks.{csv,json}`、`SegMamba_empty_masks.{csv,json}`和`Ours_empty_masks.{csv,json}`；四组结果均覆盖369例且`missing_gt=[]`。
+完成证据：`umamba/0711/nnUNetTrainer_150epochs_empty_masks.{csv,json}`、`UMamba_empty_masks.{csv,json}`、`SegMamba_empty_masks.{csv,json}`和`Ours_empty_masks.{csv,json}`，以及UNETR完整实验归档中的五折HD95 JSON/CSV；5组结果均覆盖369例。
 
 ### P0-2 重绘图1至图3
 
@@ -107,6 +107,8 @@ slice-wise Mamba volumetric segmentation
 - [x] `0711`目录已保存nnU-Net五折HD95结果及`nnUNetTrainer_150epochs`空掩膜汇总，合计覆盖369例。
 - [x] 核对主稿中的SegMamba五折划分、150轮、轴顺序修正及评价口径说明。
 - [x] `0711`目录已保存SegMamba五折HD95 JSON及`SegMamba_150epochs`空掩膜汇总，合计覆盖369例；轴顺序修正记录见C类计划。
+- [x] 已保存UNETR五折Dice、HD95、空掩膜计数和复杂度结果；主稿表2、表3和表7已同步。
+- [x] 已保存`U-Mamba+Skip`和`ETSM+Skip`五折结果，并将表6扩展为六组条件消融。
 - [x] 核对表7中nnU-Net、U-Mamba和本文方法的数值及测试条件与`measure_model_complexity.py`一致。
 - [x] 已在SegMamba官方独立实现中按相同协议补测资源开销：参数量67.416196M、前向时间0.654888 s、峰值显存3.260742 GiB，并归档脚本、CSV及终端结果。
 - [x] 核对HD95单位均为mm、峰值显存单位均为GiB。
@@ -125,7 +127,7 @@ slice-wise Mamba volumetric segmentation
 - [-] 第0折筛查已完成：Attention门控Dice=88.46%、HD95=4.608 mm。
 - [ ] 与导师确认是否需要补f1至f4。
 - [x] 正文已统一改为“第0折初步机制对照”，不作普遍优越性结论。
-- [ ] 若补五折，更新表6或新增机制消融表，并进行相同统计检验。
+- [x] 已补`U-Mamba+Skip`和`ETSM+Skip`五折条件对照，用于判断残差Skip在不同特征环境中的作用；该结果不能替代Attention门控f1至f4对照。
 
 完成标准：单折结果不被表述为五折稳定结论。
 
@@ -173,7 +175,8 @@ slice-wise Mamba volumetric segmentation
 ## 已完成事项
 
 - [x] 五折U-Mamba与本文方法主实验。
-- [x] 五折主线消融实验。
+- [x] 六组五折条件消融实验。
+- [x] UNETR 150轮五折复现及Dice、HD95、空掩膜和资源开销统计。
 - [x] nnU-Net 150轮五折复现及Dice/HD95统计。
 - [x] SegMamba 150轮五折训练、轴顺序修正及统一口径统计。
 - [x] f3逐病例、小体积ET分组和失败案例分析。

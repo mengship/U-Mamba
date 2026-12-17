@@ -1,0 +1,88 @@
+{
+  "model": "U-Mamba+Skip",
+  "trainer": "nnUNetTrainerUMambaEnc_SkipCalibration_150epochs",
+  "dataset": "Dataset705_BraTS2020",
+  "folds": [0, 1, 2, 3, 4],
+  "aggregation": {
+    "dice": "Per-fold nnU-Net validation summary; Mean is the arithmetic mean of WT, TC and ET.",
+    "hd95": "Physical-distance HD95 in mm; per-region means include finite cases only; Mean is the arithmetic mean of WT, TC and ET.",
+    "std": "Sample standard deviation across five fold-level values (ddof=1).",
+    "empty_masks": "NaN means both masks empty; Inf means exactly one mask empty."
+  },
+  "per_fold": {
+    "0": {
+      "dice": {"Mean": 0.878324, "WT": 0.916061, "TC": 0.888880, "ET": 0.830030},
+      "hd95_mm": {"Mean": 4.695885, "WT": 6.028491, "TC": 4.460139, "ET": 3.599025},
+      "hd95_counts": {
+        "WT": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "TC": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "ET": {"finite": 71, "nan": 1, "inf": 2, "cases": 74}
+      }
+    },
+    "1": {
+      "dice": {"Mean": 0.848220, "WT": 0.912154, "TC": 0.868404, "ET": 0.764103},
+      "hd95_mm": {"Mean": 4.732028, "WT": 5.025310, "TC": 4.731517, "ET": 4.439259},
+      "hd95_counts": {
+        "WT": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "TC": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "ET": {"finite": 68, "nan": 0, "inf": 6, "cases": 74}
+      }
+    },
+    "2": {
+      "dice": {"Mean": 0.851366, "WT": 0.910689, "TC": 0.860697, "ET": 0.782714},
+      "hd95_mm": {"Mean": 4.626484, "WT": 4.989470, "TC": 5.173582, "ET": 3.716402},
+      "hd95_counts": {
+        "WT": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "TC": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "ET": {"finite": 70, "nan": 2, "inf": 2, "cases": 74}
+      }
+    },
+    "3": {
+      "dice": {"Mean": 0.825330, "WT": 0.901467, "TC": 0.856912, "ET": 0.717610},
+      "hd95_mm": {"Mean": 5.999950, "WT": 5.751010, "TC": 6.318313, "ET": 5.930525},
+      "hd95_counts": {
+        "WT": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "TC": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "ET": {"finite": 66, "nan": 0, "inf": 8, "cases": 74}
+      }
+    },
+    "4": {
+      "dice": {"Mean": 0.839854, "WT": 0.913092, "TC": 0.864209, "ET": 0.742261},
+      "hd95_mm": {"Mean": 3.490687, "WT": 3.212669, "TC": 4.275681, "ET": 2.983711},
+      "hd95_counts": {
+        "WT": {"finite": 73, "nan": 0, "inf": 0, "cases": 73},
+        "TC": {"finite": 73, "nan": 0, "inf": 0, "cases": 73},
+        "ET": {"finite": 65, "nan": 1, "inf": 7, "cases": 73}
+      }
+    }
+  },
+  "five_fold": {
+    "dice": {
+      "WT": {"mean": 0.9106926, "std": 0.005518701},
+      "TC": {"mean": 0.8678204, "std": 0.012516245},
+      "ET": {"mean": 0.7673436, "std": 0.042658244},
+      "Mean": {"mean": 0.8486188, "std": 0.019424823}
+    },
+    "hd95_mm": {
+      "WT": {"mean": 5.0013900, "std": 1.097395061},
+      "TC": {"mean": 4.9918464, "std": 0.814849450},
+      "ET": {"mean": 4.1337844, "std": 1.129649948},
+      "Mean": {"mean": 4.7090068, "std": 0.888587313}
+    },
+    "hd95_counts": {
+      "WT": {"finite": 369, "nan": 0, "inf": 0, "cases": 369},
+      "TC": {"finite": 369, "nan": 0, "inf": 0, "cases": 369},
+      "ET": {"finite": 340, "nan": 4, "inf": 25, "cases": 369}
+    }
+  },
+  "comparison_to_umamba": {
+    "umamba_mean_dice": 0.8527,
+    "umamba_mean_dice_std": 0.0213,
+    "mean_dice_delta": -0.0040812,
+    "mean_dice_delta_percentage_points": -0.40812,
+    "umamba_mean_hd95_mm": 4.6056,
+    "umamba_mean_hd95_std_mm": 0.556,
+    "mean_hd95_delta_mm": 0.1034068,
+    "interpretation": "Skip calibration alone did not improve U-Mamba. Its effect should be interpreted as context-dependent interaction with ETSM and/or stage-aware decoding, not as a stable independent gain."
+  }
+}

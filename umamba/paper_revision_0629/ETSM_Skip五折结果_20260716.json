@@ -1,0 +1,100 @@
+{
+  "model": "ETSM+Skip",
+  "trainer": "nnUNetTrainerUMambaEncRTHD_EncoderOnly_SkipCalibration_150epochs",
+  "dataset": "Dataset705_BraTS2020",
+  "folds": [0, 1, 2, 3, 4],
+  "aggregation": {
+    "dice": "Per-fold nnU-Net validation summary; Mean is the arithmetic mean of WT, TC and ET.",
+    "hd95": "Physical-distance HD95 in mm; per-region means include finite cases only; Mean is the arithmetic mean of WT, TC and ET.",
+    "std": "Sample standard deviation across five fold-level values (ddof=1).",
+    "empty_masks": "NaN means both masks empty; Inf means exactly one mask empty."
+  },
+  "per_fold": {
+    "0": {
+      "dice": {"Mean": 0.882725, "WT": 0.917057, "TC": 0.896142, "ET": 0.834977},
+      "hd95_mm": {"Mean": 4.595047, "WT": 5.773399, "TC": 4.700986, "ET": 3.310758},
+      "hd95_counts": {
+        "WT": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "TC": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "ET": {"finite": 71, "nan": 1, "inf": 2, "cases": 74}
+      }
+    },
+    "1": {
+      "dice": {"Mean": 0.859977, "WT": 0.916452, "TC": 0.880458, "ET": 0.783022},
+      "hd95_mm": {"Mean": 4.066180, "WT": 3.873055, "TC": 4.225929, "ET": 4.099557},
+      "hd95_counts": {
+        "WT": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "TC": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "ET": {"finite": 68, "nan": 1, "inf": 5, "cases": 74}
+      }
+    },
+    "2": {
+      "dice": {"Mean": 0.861588, "WT": 0.920992, "TC": 0.865437, "ET": 0.798337},
+      "hd95_mm": {"Mean": 4.419924, "WT": 4.807442, "TC": 4.449307, "ET": 4.003024},
+      "hd95_counts": {
+        "WT": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "TC": {"finite": 73, "nan": 0, "inf": 1, "cases": 74},
+        "ET": {"finite": 70, "nan": 2, "inf": 2, "cases": 74}
+      }
+    },
+    "3": {
+      "dice": {"Mean": 0.838157, "WT": 0.920739, "TC": 0.863728, "ET": 0.730002},
+      "hd95_mm": {"Mean": 4.461672, "WT": 4.070415, "TC": 4.698518, "ET": 4.616083},
+      "hd95_counts": {
+        "WT": {"finite": 74, "nan": 0, "inf": 0, "cases": 74},
+        "TC": {"finite": 73, "nan": 0, "inf": 1, "cases": 74},
+        "ET": {"finite": 66, "nan": 0, "inf": 8, "cases": 74}
+      }
+    },
+    "4": {
+      "dice": {"Mean": 0.843365, "WT": 0.911919, "TC": 0.864685, "ET": 0.753492},
+      "hd95_mm": {"Mean": 3.542374, "WT": 3.745401, "TC": 3.833133, "ET": 3.048588},
+      "hd95_counts": {
+        "WT": {"finite": 73, "nan": 0, "inf": 0, "cases": 73},
+        "TC": {"finite": 73, "nan": 0, "inf": 0, "cases": 73},
+        "ET": {"finite": 65, "nan": 2, "inf": 6, "cases": 73}
+      }
+    }
+  },
+  "five_fold": {
+    "dice": {
+      "WT": {"mean": 0.9174318, "std": 0.003711605},
+      "TC": {"mean": 0.8740900, "std": 0.014120390},
+      "ET": {"mean": 0.7799660, "std": 0.040528746},
+      "Mean": {"mean": 0.8571624, "std": 0.017553688}
+    },
+    "hd95_mm": {
+      "WT": {"mean": 4.4539424, "std": 0.844464629},
+      "TC": {"mean": 4.3815746, "std": 0.364718446},
+      "ET": {"mean": 3.8156020, "std": 0.632397268},
+      "Mean": {"mean": 4.2170394, "std": 0.424802594}
+    },
+    "hd95_counts": {
+      "WT": {"finite": 369, "nan": 0, "inf": 0, "cases": 369},
+      "TC": {"finite": 367, "nan": 0, "inf": 2, "cases": 369},
+      "ET": {"finite": 340, "nan": 6, "inf": 23, "cases": 369}
+    }
+  },
+  "comparisons": {
+    "vs_etsm": {
+      "etsm_mean_dice": 0.8521,
+      "mean_dice_delta": 0.0050624,
+      "mean_dice_delta_percentage_points": 0.50624,
+      "etsm_mean_hd95_mm": 4.263,
+      "mean_hd95_delta_mm": -0.0459606
+    },
+    "vs_umamba_skip": {
+      "umamba_skip_mean_dice": 0.8486188,
+      "mean_dice_delta": 0.0085436,
+      "mean_dice_delta_percentage_points": 0.85436,
+      "umamba_skip_mean_hd95_mm": 4.7090068,
+      "mean_hd95_delta_mm": -0.4919674
+    },
+    "descriptive_interaction": {
+      "dice_difference_in_differences": 0.0091436,
+      "dice_difference_in_differences_percentage_points": 0.91436,
+      "hd95_difference_in_differences_mm": -0.1489674,
+      "note": "Descriptive interaction based on fold-level aggregate means; no interaction significance test has been performed."
+    }
+  }
+}
